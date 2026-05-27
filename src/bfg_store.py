@@ -17,6 +17,9 @@ class BFGStore:
     def load_all(self) -> dict[int, BFG]:
         pass
 
+    def save_all(self, bfgs: dict[int, BFG]) -> None:
+        pass
+
         """
         Saves a BFG info to persistant storage
 

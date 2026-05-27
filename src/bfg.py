@@ -63,8 +63,8 @@ class BFG:
     match_start_volts_mv: int | None = None             # Match Delta Energy 4-5
     battery_mfg: BatteryManufacturer | None = None      # Match Delta Energy 6
 
-    match_start_dod_ah: int | None = None               # Match Delta Charge 0-1
-    match_end_dod_ah: int | None = None                 # Match Delta Charge 2-3
+    match_start_dod_mah: int | None = None               # Match Delta Charge 0-1
+    match_end_dod_mah: int | None = None                 # Match Delta Charge 2-3
     match_duration: timedelta | None = None             # Match Delta Charge 4-7 - seconds? undocumented
 
     match_rms_current_ma: int | None = None             # RMS Current 0-3
@@ -84,7 +84,7 @@ class BFG:
     cycle_min_dod_j: int | None = None                  # Last Cycle Energy 0-1 - 128 J/bit
     cycle_max_dod_j: int | None = None                  # Last Cycle Energy 2-3 - 128 J/bit
     cycle_start_volts_mv: int | None = None             # Last Cycle Energy 4-5
-    cycle_end_volts_mv: int | None = None               # Last Cycle Energy 6-7 :)
+    design_capacity_ma: int | None = None                  # Last Cycle Energy 6-7 :) - Assuming ma
 
     current_offset: int | None = None                   # Calibration 0-3
     current_gain: int | None = None                     # Calibration 4-7
@@ -94,8 +94,8 @@ class BFG:
 
     @property
     def nickname(self) -> str:
-        return self.nickname_one + self.nickname_two
-    
+        return self.nickname_one or "" + self.nickname_two or ""
+
     @property
     def connected(self) -> bool:
         return (datetime.now() - self.last_seen) < timedelta(seconds=TIMEOUT_SECS)
