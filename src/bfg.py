@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta
 from enum import IntEnum
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 TIMEOUT_SECS = 5
 
@@ -32,7 +32,7 @@ class BFG:
     firmware_version: int | None = None                     # Heartbeat 6-7 :)
     manufacturer: BatteryManufacturer | None = None
 
-    last_seen: datetime
+    last_seen: datetime = field(default_factory=datetime.now)
 
     current_ma: int | None = None                       # Battery Power 0-3
     voltage_mv: int | None = None                       # Battery Power 4-5
@@ -94,7 +94,7 @@ class BFG:
 
     @property
     def nickname(self) -> str:
-        return self.nickname_one or "" + self.nickname_two or ""
+        return (self.nickname_one or "") + (self.nickname_two or "")
 
     @property
     def connected(self) -> bool:

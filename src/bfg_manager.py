@@ -18,6 +18,14 @@ class CommandByte(IntEnum):
     IDENTIFY =      0xD
 
 
+def _enum_or_none(enum_cls, value):
+    # Unknown values (e.g. newer firmware) must not raise inside the CAN notifier thread
+    try:
+        return enum_cls(value)
+    except ValueError:
+        return None
+
+
 class BfgManager:
     HEARTBEAT_BASE              = 0x1F0B01 # Done
     POWER_BASE                  = 0x0A0B00 # Done
@@ -108,7 +116,7 @@ class BfgManager:
     def _handle_soc(self, bfg: BFG, data) -> None:
         bfg.soc_mah = int.from_bytes(data[0:2], "little")
         bfg.effective_capacity_mah = int.from_bytes(data[2:4], "little")
-        bfg.charge_state = BatteryChargeState(data[4])
+        bfg.charge_state = _enum_or_none(BatteryChargeState, data[4])
         bfg.dod_j = int.from_bytes(data[5:8], "little")
 
 
@@ -139,7 +147,7 @@ class BfgManager:
         bfg.match_start_dod_j = 128 * int.from_bytes(data[0:2], "little")
         bfg.match_end_dod_j = 128 * int.from_bytes(data[2:4], "little")
         bfg.match_start_volts_mv = int.from_bytes(data[4:6], "little")
-        bfg.battery_mfg = BatteryManufacturer(data[6])
+        bfg.battery_mfg = _enum_or_none(BatteryManufacturer, data[6])
 
 
     def _handle_match_delta_charge(self, bfg: BFG, data) -> None:
